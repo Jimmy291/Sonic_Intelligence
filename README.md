@@ -2,7 +2,7 @@
 
 Sonic Intelligence is a suite of experimental music and emotion tools that leverage AI to create a unique sonic experience. From matching your current mood with the perfect playlist to having an AI band argue about your song concepts, this project pushes the boundaries of musical interaction.
 
-![Sonic Intelligence Screenshot](client/public/screenshot.png)
+![Sonic Intelligence Demo](client/public/demo.gif)
 
 ## 🚀 Features
 

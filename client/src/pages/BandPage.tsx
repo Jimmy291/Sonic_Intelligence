@@ -122,6 +122,8 @@ export default function BandPage() {
   const [personalityState, setPersonalityState] = useState<Record<string, { preset: string; custom: string; useCustom: boolean }>>({});
 
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [shouldAutoScroll, setShouldAutoScroll] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const composedAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -170,8 +172,26 @@ export default function BandPage() {
   }, [messages]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [displayedMessages, finalStatement]);
+    if (shouldAutoScroll && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: "smooth"
+      });
+    }
+  }, [displayedMessages, finalStatement, shouldAutoScroll]);
+
+  // Handle manual scroll to toggle auto-scroll
+  const handleScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    // Check if user is near bottom (within 100px)
+    const isAtBottom = 
+      container.scrollHeight - container.scrollTop <= container.clientHeight + 100;
+    
+    setShouldAutoScroll(isAtBottom);
+  };
 
   const handleLineupChange = (newLineup: Lineup) => {
     if (isArguing) return;
@@ -195,6 +215,7 @@ export default function BandPage() {
     setNarrateAudioUrl(null);
     setComposedAudioUrl(null);
     setSoundPrompt(null);
+    setShouldAutoScroll(true);
     setIsArguing(true);
 
     const overrides: Record<string, string> = {};
@@ -468,7 +489,11 @@ export default function BandPage() {
               </div>
             </div>
             
-            <div className="flex flex-col gap-4 max-h-[600px] overflow-y-auto transcript-scroll pr-2 pb-10">
+            <div 
+              ref={scrollContainerRef}
+              onScroll={handleScroll}
+              className="flex flex-col gap-4 max-h-[600px] overflow-y-auto transcript-scroll pr-2 pb-10"
+            >
               {displayedMessages.map((msg, i) => {
                 const style = MEMBER_STYLES[msg.memberId] ?? MEMBER_STYLES.producer;
                 return (

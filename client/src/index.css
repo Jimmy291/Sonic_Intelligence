@@ -87,30 +87,7 @@
 
 /* Premium Component Utilities */
 
-.glass-panel {
-  background: oklch(1 0 0 / 0.12);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid oklch(1 0 0 / 0.25);
-  box-shadow: 0 8px 32px 0 oklch(0 0 0 / 0.6);
-}
 
-.glass-card-interactive {
-  @apply glass-panel transition-all duration-500 hover:scale-[1.02] hover:bg-white/5 hover:border-white/20 hover:shadow-primary/10;
-}
-
-.premium-gradient-text {
-  background: linear-gradient(135deg, oklch(0.90 0.02 260), oklch(0.70 0.18 290));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gold-gradient-text {
-  background: linear-gradient(135deg, oklch(0.95 0.05 85), oklch(0.75 0.15 85));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 
 /* Micro-animations */
 
@@ -157,20 +134,43 @@
   background: var(--muted-foreground);
 }
 
-@layer components {
-  .btn-premium {
-    @apply relative overflow-hidden px-6 py-3 rounded-xl font-semibold transition-all duration-300
-           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
-           flex items-center justify-center gap-2;
-  }
-  
-  .btn-primary-premium {
-    @apply btn-premium bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5;
-  }
-  
-  .btn-secondary-premium {
-    @apply btn-premium bg-white/5 border border-white/10 text-foreground hover:bg-white/10 hover:border-white/20;
-  }
+@utility btn-premium {
+  @apply relative overflow-hidden px-6 py-3 rounded-xl font-semibold transition-all duration-300
+         active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+         flex items-center justify-center gap-2;
+}
+
+@utility btn-primary-premium {
+  @apply btn-premium bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5;
+}
+
+@utility btn-secondary-premium {
+  @apply btn-premium bg-white/5 border border-white/10 text-foreground hover:bg-white/10 hover:border-white/20;
+}
+
+@utility glass-panel {
+  background: oklch(1 0 0 / 0.12);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 0.25);
+  box-shadow: 0 8px 32px 0 oklch(0 0 0 / 0.6);
+}
+
+@utility glass-card-interactive {
+  @apply glass-panel transition-all duration-500 hover:scale-[1.02] hover:bg-white/5 hover:border-white/20 hover:shadow-primary/10;
+}
+
+@utility premium-gradient-text {
+  background: linear-gradient(135deg, oklch(0.90 0.02 260), oklch(0.70 0.18 290));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility gold-gradient-text {
+  background: linear-gradient(135deg, oklch(0.95 0.05 85), oklch(0.75 0.15 85));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* Custom Waveform for audio */
@@ -191,6 +191,4 @@
 @keyframes wave-bar {
   0%, 100% { height: 4px; }
   50% { height: 100%; }
-}
-
 }

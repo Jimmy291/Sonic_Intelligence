@@ -6,18 +6,18 @@ Sonic Intelligence is a suite of experimental music and emotion tools that lever
 
 ## 🚀 Features
 
-- **Vibe Synthesis**: Describe a feeling in plain English (e.g., *"driving at 2am in the rain, slightly sad"*) and get a curated playlist that matches your exact emotional frequency.
-- **Neural Persona Projection**: Sing badly into the mic, pick any voice, and let AI convert your performance into something better. Much better.
-- **AI Band That Argues**: Pitch a song concept and watch four AI bandmates (vocalist, guitarist, drummer, producer) argue about it in real-time, then hear the final (terrible) result.
+- **Vibe Synthesis**: Translate abstract feelings into sonic reality. Our LLM parses your emotions and maps them to a curated musical frequency.
+- **Vocal Transmutation**: Shatter the boundaries of your own voice. Record a fragment and project it through any persona using state-of-the-art neural synthesis.
+- **Creative Dissonance**: Observe the chaotic birth of music. Pitch a concept and watch AI entities with clashing egos debate, refine, and eventually compose.
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)
+- **Frontend**: [React 19](https://reactjs.org/) + [Vite 7](https://vitejs.dev/) + [TanStack Query](https://tanstack.com/query)
 - **Backend**: [Express](https://expressjs.com/) + [tRPC](https://trpc.io/)
 - **Database**: [Drizzle ORM](https://orm.drizzle.team/) + MySQL
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **AI Integration**: OpenAI (Whisper, GPT), Last.fm API
+- **AI Integration**: [OpenAI](https://openai.com/) (GPT, Whisper), [ElevenLabs](https://elevenlabs.io/), [Last.fm API](https://www.last.fm/api)
 
 ## 🏃 Getting Started
 
@@ -31,8 +31,8 @@ Sonic Intelligence is a suite of experimental music and emotion tools that lever
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd shazam-for-vibes
+   git clone git@github.com:Jimmy291/Sonic_Intelligence.git
+   cd Sonic_Intelligence
    ```
 
 2. **Install dependencies**:

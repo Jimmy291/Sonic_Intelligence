@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1778293496155,
+      "tag": "0000_sour_chimera",
+      "breakpoints": true
+    }
+  ]
+}
